@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI - Avoid Idiots | Deepfake Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="animated-background"></div>
+        <div class="hero-container">
+            <div class="logo-container">
+                <img src="logo.png" alt="AI - Avoid Idiots Logo" class="logo-large">
+            </div>
+            <h1 class="hero-title">Avoid Idiots</h1>
+            <p class="hero-subtitle">Deep Fake Detection in Audio and Video Calls</p>
+            <p class="hero-description">
+                Protect yourself from deepfake fraud in real-time video and audio calls. Our AI-powered system analyzes meeting participants to detect synthetic media and ensure authentic communication.
+            </p>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="navigateTo('signup')">Sign Up</button>
+                <button class="btn btn-secondary" onclick="navigateTo('login')">Login</button>
+            </div>
+        </div>
+        <div class="decorative-hexagons">
+            <div class="hexagon hex-1"></div>
+            <div class="hexagon hex-2"></div>
+            <div class="hexagon hex-3"></div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signup-page" class="page">
+        <div class="animated-background"></div>
+        <div class="form-page-container">
+            <div class="logo-header">
+                <img src="logo.png" alt="AI - Avoid Idiots Logo" class="logo-small">
+            </div>
+            <div class="glass-card">
+                <h2 class="form-title">Create Account</h2>
+                <form id="signup-form" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" class="form-input" placeholder="Enter your full name" required>
+                        <span class="error-message" id="signup-name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" class="form-input" placeholder="Enter your email" required>
+                        <span class="error-message" id="signup-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="signup-password" class="form-input" placeholder="Enter your password" required>
+                            <button type="button" class="eye-toggle" onclick="togglePassword('signup-password')">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error-message" id="signup-password-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm-password">Confirm Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="signup-confirm-password" class="form-input" placeholder="Confirm your password" required>
+                            <button type="button" class="eye-toggle" onclick="togglePassword('signup-confirm-password')">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error-message" id="signup-confirm-password-error"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+                <p class="form-switch">Already have an account? <a href="#" onclick="navigateTo('login'); return false;">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="animated-background"></div>
+        <div class="form-page-container">
+            <div class="logo-header">
+                <img src="logo.png" alt="AI - Avoid Idiots Logo" class="logo-small">
+            </div>
+            <div class="glass-card">
+                <h2 class="form-title">Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="Enter your email" required>
+                        <span class="error-message" id="login-email-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required>
+                            <button type="button" class="eye-toggle" onclick="togglePassword('login-password')">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error-message" id="login-password-error"></span>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember-me">
+                            <span class="checkbox-custom"></span>
+                            Remember Me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login</button>
+                </form>
+                <p class="form-switch">Don't have an account? <a href="#" onclick="navigateTo('signup'); return false;">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <div class="animated-background"></div>
+        <div class="dashboard-container">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <img src="logo.png" alt="AI - Avoid Idiots Logo" class="logo-small">
+                    <span class="brand-name">AI - Avoid Idiots</span>
+                </div>
+                <div class="header-right">
+                    <span class="welcome-message" id="welcome-message">Welcome, User!</span>
+                    <div class="user-dropdown">
+                        <button class="user-icon" onclick="toggleUserMenu()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </button>
+                        <div class="dropdown-menu" id="user-dropdown-menu">
+                            <a href="#" onclick="handleLogout(); return false;">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="dashboard-content">
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3>Recent Scans</h3>
+                        <div class="recent-scans-list">
+                            <div class="scan-item">
+                                <svg class="scan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                                <span>No scans yet</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3>Quick Actions</h3>
+                        <button class="sidebar-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            Settings
+                        </button>
+                        <button class="sidebar-btn" onclick="handleLogout()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </aside>
+                <main class="main-content">
+                    <div class="call-logs-container">
+                        <h1 class="dashboard-title">Call Logs</h1>
+                        
+                        <div class="controls-bar">
+                            <div class="search-container">
+                                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                                <input type="text" id="search-input" class="search-input" placeholder="Search by name, number, or platform..." oninput="filterCallLogs()">
+                            </div>
+                            <div class="filter-buttons">
+                                <button class="filter-btn active" data-platform="all" onclick="filterByPlatform('all')">All</button>
+                                <button class="filter-btn" data-platform="Zoom" onclick="filterByPlatform('Zoom')">Zoom</button>
+                                <button class="filter-btn" data-platform="Google Meet" onclick="filterByPlatform('Google Meet')">Google Meet</button>
+                                <button class="filter-btn" data-platform="Teams" onclick="filterByPlatform('Teams')">Teams</button>
+                                <button class="filter-btn" data-platform="WhatsApp" onclick="filterByPlatform('WhatsApp')">WhatsApp</button>
+                                <button class="filter-btn" data-platform="other" onclick="filterByPlatform('other')">Others</button>
+                            </div>
+                        </div>
+                        
+                        <div class="call-logs-table" id="call-logs-table">
+                            <!-- Call logs will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Log Detail Modal -->
+    <div id="call-detail-modal" class="modal">
+        <div class="modal-content glass-card">
+            <button class="modal-close" onclick="closeModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div id="modal-body">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
